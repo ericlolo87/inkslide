@@ -1,0 +1,3 @@
+{"name":"inkslide","version":"0.1.0","private":true,"type":"module",
+ "scripts":{"test":"node tests/run.mjs","build":"cd src-tauri && cargo build --release"},
+ "devDependencies":{"@tauri-apps/cli":"^2"}}

@@ -1,0 +1,18 @@
+:root{--p:#f5a623;--bg:#f6f8fa;--sf:#fff;--ln:#d8dee6;--t:#1a2230}
+*{box-sizing:border-box;margin:0}body{font:14px/1.5 system-ui,"Noto Sans TC",sans-serif;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--t)}
+#tb{display:flex;gap:6px;padding:8px;background:var(--sf);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+#tb .logo{font-weight:700;color:var(--p);margin-right:8px}
+#tb button{border:1px solid var(--ln);background:var(--sf);border-radius:6px;padding:4px 10px;cursor:pointer}
+#tb .hot{background:var(--p);color:#fff;border-color:var(--p)}
+#wrap{flex:1;display:flex;overflow:hidden}
+#thumbs{width:180px;overflow-y:auto;border-right:1px solid var(--ln);padding:8px;background:var(--sf)}
+#thumbs .th{border:2px solid var(--ln);border-radius:6px;padding:6px;margin-bottom:8px;cursor:pointer;font-size:11px}
+#thumbs .th.on{border-color:var(--p)}
+#edit{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px;overflow:auto}
+#title{font-size:20px;font-weight:700;border:1px solid var(--ln);border-radius:6px;padding:8px}
+#body{flex:1;min-height:120px;border:1px solid var(--ln);border-radius:6px;padding:8px;font:14px/1.6 inherit}
+#preview{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:20px;aspect-ratio:16/9}
+#preview h1{font-size:26px;margin-bottom:10px}#preview li{margin-left:20px}
+#stage{position:fixed;inset:0;background:#000;color:#fff;display:none;z-index:50;padding:6vh 8vw}
+#stage.on{display:block}#stage h1{font-size:5vh;margin-bottom:3vh}#stage li{font-size:3vh;margin:1.5vh 0 1.5vh 3vw}
+#stage .pg{position:absolute;bottom:2vh;right:3vw;font-size:2vh;color:#aaa}
