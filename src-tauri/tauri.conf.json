@@ -1,5 +1,29 @@
-{"$schema":"https://schema.tauri.app/config/2","productName":"InkSlide","version":"0.1.0",
- "identifier":"io.github.aro.inkslide","build":{"frontendDist":"../src"},
- "app":{"withGlobalTauri":true,"windows":[{"title":"InkSlide — 阿羅簡報","width":1200,"height":800}],
- "security":{"csp":"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'"}},
- "bundle":{"active":true,"targets":"all","icon":["icons/icon.png"]}}
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "InkSlide",
+  "version": "0.2.0",
+  "identifier": "io.github.aro.inkslide",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "InkSlide — 阿羅簡報",
+        "width": 1200,
+        "height": 800
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.png"
+    ]
+  }
+}

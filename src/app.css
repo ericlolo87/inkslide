@@ -16,3 +16,16 @@
 #stage{position:fixed;inset:0;background:#000;color:#fff;display:none;z-index:50;padding:6vh 8vw}
 #stage.on{display:block}#stage h1{font-size:5vh;margin-bottom:3vh}#stage li{font-size:3vh;margin:1.5vh 0 1.5vh 3vw}
 #stage .pg{position:absolute;bottom:2vh;right:3vw;font-size:2vh;color:#aaa}
+#brand{display:flex;gap:10px;align-items:center;background:linear-gradient(100deg,#0b3d24,#12a150 70%,#17b862);color:#fff;padding:8px 14px}
+#brand .bl{font-weight:700}#brand #ver{font-size:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 9px}
+#brand .tag{font-size:11px;color:#d7f5e2}
+#tabstrip{display:flex;gap:2px;background:var(--sf);border-bottom:1px solid var(--ln);padding:0 8px}
+#tabstrip .tab{border:none;background:none;padding:9px 14px;color:var(--t2);cursor:pointer;border-bottom:2px solid transparent}
+#tabstrip .tab.on{color:var(--p);font-weight:700;border-bottom-color:var(--p)}
+#tb.ribbon{background:linear-gradient(#fff,#f2faf5);border-bottom:1px solid var(--ln);padding:8px 6px;min-height:60px}
+.ribpanel{display:none}.ribpanel.on{display:flex}
+.ribpanel .grp{border-right:1px solid #e1ece5;padding:0 10px}
+.ribpanel .gcap{font-size:10px;color:#7d94a6;text-align:center;border-top:1px solid #e1ece5;padding-top:2px}
+#statusbar{display:flex;gap:14px;background:#0b3d24;color:#cfe9d8;font-size:12px;padding:5px 12px}
+#statusbar .sp{flex:1}
+#preview{position:relative}
