@@ -7,6 +7,7 @@ t('側欄提詞/聚光燈控制/診斷/隨機/隱藏/格式/全螢幕/獨立視�
 t('永久設計dock/拖曳排序/隱藏/獨立視窗',()=>{const s=read('src/app.js');return{ok:['d-theme','draggable','hidden','openIndep','spot-ctl'].every(x=>s.includes(x)),got:'ok'};});
 t('外掛ZIP/自檢/拖曳/最適/焦點線',()=>{const s=read('src/app.js');return{ok:['exportPlugin','boot','data-sh','fitZoom','tpFocusOn'].every(x=>s.includes(x)),got:'ok'};});
 t('批次功能(複製/復原/背景/自動播放/黑屏/HTML)',()=>{const s=read('src/app.js');return{ok:['dup','suno','s.bg','autoTimer','blackout','exportHTML'].every(x=>s.includes(x)),got:'ok'};});
+t('放映WYSIWYG/版面/轉場/結束畫面/F5',()=>{const s=read('src/app.js');return{ok:['cqw','LAYOUTS','TRANS','showEnd','F5','fitText'].every(x=>s.includes(x)),got:'ok'};});
 t('主題/圖片/形狀',()=>{const s=read('src/app.js');return{ok:['THEMES','shapes','img'].every(x=>s.includes(x)),got:'ok'};});
 t('原生已註冊',()=>{const s=read('src-tauri/src/lib.rs');return{ok:s.includes('generate_handler![')&&s.includes('write_text'),got:'ok'};});
 t('提詞/聚光燈/雷射筆/彩帶/總覽',()=>{const s=read('src/app.js');return{ok:['teleprompt','spot','laser','confetti','overview'].every(x=>s.includes(x)),got:'ok'};});
