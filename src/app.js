@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const iv=window.__TAURI__&&window.__TAURI__.core.invoke;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const THEMES=[['經典綠','#0b3d24','#ffffff','#12a150'],['簡白','#ffffff','#1a2230','#12a150'],['深黑','#101418','#e8ecf4','#3ddc84'],['暖橙','#241a05','#fff','#f5a623'],['藍調','#0e1a3a','#eaf0ff','#3d5ef0']];
-let slides=[{title:'地理：台灣地形',body:'山地\n平原\n盆地\n台地',theme:0,img:null,shapes:[]}],cur=0;
+let slides=[{title:'地理：台灣地形',body:'山地\n平原\n盆地\n台地',theme:0,img:null,shapes:[],notes:'開場：今天講台灣地形。\n\n重點：四大地形。\n\n提問：你住哪種地形？'}],cur=0;
 function th(s){return THEMES[s.theme||0];}
 function slideHTML(s,forStage){
   const[bg,fg,ac]=th(s);
@@ -18,7 +18,60 @@ function render(){
   $('#preview').innerHTML=slideHTML(slides[cur]);
   $('#theme').value=slides[cur].theme||0;
 }
-$('#thumbs').addEventListener('click',e=>{const t=e.target.closest('.th');if(t){cur=+t.dataset.i;render();}});
+$('#thumbs').addEventListener('click',e=>{const t=e.target.closest('.th');if(t){cur=+t.dataset.i;
+(function(){
+  let pi=0,t0=0,timer=null,seg=0,laser=false,spot=false;
+  const segs=s=>String(s.notes||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  function stage(){
+    const st=$('#stage');st.classList.add('on');
+    let bar=document.getElementById('stagebar');
+    if(!bar){bar=document.createElement('div');bar.id='stagebar';document.body.appendChild(bar);}
+    bar.innerHTML='<button data-s="prev">← 上一張</button><button data-s="next">下一張 →</button>'+
+      '<button data-s="tele">題詞</button><button data-s="spot">聚光燈</button><button data-s="laser">雷射筆</button>'+
+      '<button data-s="conf">彩帶</button><button data-s="over">總覽</button><span class="sp" style="flex:1"></span>'+
+      '<span id="clock">00:00</span><button data-s="end">結束 (Esc)</button>';
+    const tp=document.createElement('div');tp.id='teleprompt';document.body.appendChild(tp);
+    const sp=document.createElement('div');sp.id='spot';document.body.appendChild(sp);
+    const lz=document.createElement('div');lz.id='laser';document.body.appendChild(lz);
+    const ov=document.createElement('div');ov.id='overview';document.body.appendChild(ov);
+    show();startClock();
+    function show(){
+      const s=slides[pi];st.innerHTML=slideHTML(s,1)+'<div class="pg">'+(pi+1)+'/'+slides.length+'</div>';
+      seg=0;renderTele();
+    }
+    function renderTele(){
+      const arr=segs(slides[pi]);
+      tp.innerHTML='<b>提詞／下一張</b><div>'+ (arr.map((x,i)=>'<div class="seg'+(i===seg?' cur':'')+'" data-seg="'+i+'">'+x+'</div>').join('')||'<div class="seg">（無備忘稿）</div>') +'</div>'+
+        '<div class="next">下一張：'+ (slides[pi+1]?esc(slides[pi+1].title):'（結束）') +'</div>';
+    }
+    function startClock(){t0=Date.now();clearInterval(timer);timer=setInterval(()=>{const e=Math.floor((Date.now()-t0)/1000);$('#clock').textContent=String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');},1000);}
+    function confetti(){for(let i=0;i<60;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.top='-20px';d.style.background=['#e03131','#f5a623','#12a150','#3d5ef0','#d63384'][i%5];document.body.appendChild(d);
+      d.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(110vh) rotate('+(Math.random()*720-360)+'deg)'}],{duration:2000+Math.random()*2000}).onfinish=()=>d.remove();}}
+    bar.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;
+      if(a==='prev'){pi=Math.max(0,pi-1);show();}
+      if(a==='next'){pi=Math.min(slides.length-1,pi+1);show();}
+      if(a==='tele')tp.classList.toggle('on');
+      if(a==='spot'){spot=!spot;sp.classList.toggle('on',spot);b.classList.toggle('on',spot);}
+      if(a==='laser'){laser=!laser;lz.style.display=laser?'block':'none';b.classList.toggle('on',laser);}
+      if(a==='conf')confetti();
+      if(a==='over'){ov.classList.add('on');ov.innerHTML=slides.map((s,i)=>'<div class="ov" data-o="'+i+'">'+slideHTML(s)+'</div>').join('');}
+      if(a==='end')close();});
+    tp.addEventListener('click',e=>{const x=e.target.closest('[data-seg]');if(x){seg=+x.dataset.seg;renderTele();}});
+    ov.addEventListener('click',e=>{const x=e.target.closest('[data-o]');if(x){pi=+x.dataset.o;ov.classList.remove('on');show();}});
+    document.addEventListener('mousemove',e=>{if(laser){lz.style.left=(e.clientX-7)+'px';lz.style.top=(e.clientY-7)+'px';}
+      if(spot){sp.style.background='radial-gradient(circle 150px at '+e.clientX+'px '+e.clientY+'px, transparent 0, rgba(0,0,0,.88) 150px)';}});
+    function close(){st.classList.remove('on');bar.style.display='none';tp.classList.remove('on');sp.classList.remove('on');lz.style.display='none';ov.classList.remove('on');spot=false;laser=false;clearInterval(timer);}
+    const h=e=>{if(e.key==='Escape')close();
+      if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){pi=Math.min(slides.length-1,pi+1);show();}
+      if(e.key==='ArrowLeft'){pi=Math.max(0,pi-1);show();}
+      if(e.key==='ArrowDown'){seg=Math.min(segs(slides[pi]).length-1,seg+1);renderTele();}
+      if(e.key==='ArrowUp'){seg=Math.max(0,seg-1);renderTele();}};
+    document.removeEventListener('keydown',window.__stageh);window.__stageh=h;document.addEventListener('keydown',h);
+    bar.style.display='flex';
+  }
+  present=stage;
+})();
+render();}});
 $('#title').addEventListener('input',e=>{slides[cur].title=e.target.value;render();});
 $('#body').addEventListener('input',e=>{slides[cur].body=e.target.value;render();});
 $('#theme').innerHTML=THEMES.map((t,i)=>'<option value="'+i+'">'+t[0]+'</option>').join('');
@@ -27,7 +80,7 @@ $('#font').innerHTML='<option value="">字型</option>'+[['Noto Sans TC','Noto S
 $('#font').onchange=e=>{const f=e.target.value;$('#preview').style.fontFamily=f;$('#title').style.fontFamily=f;$('#body').style.fontFamily=f;};
 $('#tb').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-  if(a==='add'){slides.splice(cur+1,0,{title:'新投影片',body:'',theme:slides[cur].theme,img:null,shapes:[]});cur++;}
+  if(a==='add'){slides.splice(cur+1,0,{title:'新投影片',body:'',theme:slides[cur].theme,img:null,shapes:[],notes:''});cur++;}
   if(a==='del'&&slides.length>1){slides.splice(cur,1);cur=Math.max(0,cur-1);}
   if(a==='up'&&cur>0){[slides[cur-1],slides[cur]]=[slides[cur],slides[cur-1]];cur--;}
   if(a==='down'&&cur<slides.length-1){[slides[cur+1],slides[cur]]=[slides[cur],slides[cur+1]];cur++;}
@@ -112,7 +165,7 @@ render();
 })();
 const STPL=[
  ['空白簡報','乾淨一页',()=>{slides=[{title:'',body:'',theme:1,img:null,shapes:[]}];cur=0;}],
- ['地理：台灣地形','山地/平原/盆地',()=>{slides=[{title:'地理：台灣地形',body:'山地\n平原\n盆地\n台地',theme:0,img:null,shapes:[]}];cur=0;}],
+ ['地理：台灣地形','山地/平原/盆地',()=>{slides=[{title:'地理：台灣地形',body:'山地\n平原\n盆地\n台地',theme:0,img:null,shapes:[],notes:'開場：今天講台灣地形。\n\n重點：四大地形。\n\n提問：你住哪種地形？'}];cur=0;}],
  ['自我介紹','姓名/興趣/目標',()=>{slides=[{title:'自我介紹',body:'姓名：\n興趣：\n目標：',theme:4,img:null,shapes:[]},{title:'我的專長',body:'專長一\n專長二',theme:4,img:null,shapes:[]}];cur=0;}],
  ['會議簡報','議程/決議/待辦',()=>{slides=[{title:'會議簡報',body:'議程：\n決議：\n待辦：',theme:3,img:null,shapes:[]}];cur=0;}],
  ['週報','完成/下周',()=>{slides=[{title:'週報',body:'本週完成：\n下周計畫：',theme:2,img:null,shapes:[]}];cur=0;}]

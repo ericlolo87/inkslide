@@ -1,4 +1,4 @@
-:root{--p:#f5a623;--bg:#f6f8fa;--sf:#fff;--ln:#d8dee6;--t:#1a2230}
+:root{--p:#e03131;--bg:#f6f8fa;--sf:#fff;--ln:#d8dee6;--t:#1a2230}
 *{box-sizing:border-box;margin:0}body{font:14px/1.5 system-ui,"Noto Sans TC",sans-serif;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--t)}
 #tb{display:flex;gap:6px;padding:8px;background:var(--sf);border-bottom:1px solid var(--ln);flex-wrap:wrap}
 #tb .logo{font-weight:700;color:var(--p);margin-right:8px}
@@ -16,7 +16,7 @@
 #stage{position:fixed;inset:0;background:#000;color:#fff;display:none;z-index:50;padding:6vh 8vw}
 #stage.on{display:block}#stage h1{font-size:5vh;margin-bottom:3vh}#stage li{font-size:3vh;margin:1.5vh 0 1.5vh 3vw}
 #stage .pg{position:absolute;bottom:2vh;right:3vw;font-size:2vh;color:#aaa}
-#brand{display:flex;gap:10px;align-items:center;background:linear-gradient(100deg,#0b3d24,#12a150 70%,#17b862);color:#fff;padding:8px 14px}
+#brand{display:flex;gap:10px;align-items:center;background:linear-gradient(100deg,#5c1010,#e03131 70%,#ff6b6b);color:#fff;padding:8px 14px}
 #brand .bl{font-weight:700}#brand #ver{font-size:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 9px}
 #brand .tag{font-size:11px;color:#d7f5e2}
 #tabstrip{display:flex;gap:2px;background:var(--sf);border-bottom:1px solid var(--ln);padding:0 8px}
@@ -26,7 +26,7 @@
 .ribpanel{display:none}.ribpanel.on{display:flex}
 .ribpanel .grp{border-right:1px solid #e1ece5;padding:0 10px}
 .ribpanel .gcap{font-size:10px;color:#7d94a6;text-align:center;border-top:1px solid #e1ece5;padding-top:2px}
-#statusbar{display:flex;gap:14px;background:#0b3d24;color:#cfe9d8;font-size:12px;padding:5px 12px}
+ #statusbar{display:flex;gap:14px;background:#5c1010;color:#ffd9d9;font-size:12px;padding:5px 12px}
 #statusbar .sp{flex:1}
 #preview{position:relative}
 .home{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
@@ -35,7 +35,7 @@
 .fam .card:hover{border-color:var(--p);box-shadow:0 3px 10px rgba(245,166,35,.25)}
 .fam .card b{display:block}.fam .card span{font-size:11px;color:var(--t2)}
 #home{position:fixed;inset:0;z-index:80;display:flex;background:var(--bg)}
-#home .side{width:220px;background:linear-gradient(180deg,#0b3d24,#12a150);color:#d7f5e2;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+#home .side{width:220px;background:linear-gradient(180deg,#5c1010,#e03131);color:#d7f5e2;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
 #home .side .logo{display:flex;gap:10px;align-items:center;margin-bottom:16px}
 #home .side .logo .b{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:700}
 #home .side .nav{padding:9px 12px;border-radius:8px;cursor:pointer}
@@ -51,3 +51,19 @@
 #home .tpl .t:hover{border-color:var(--p)}
 #home .tpl .pv{height:96px;display:flex;align-items:center;justify-content:center;font-size:12px;border-bottom:1px solid var(--ln)}
 #home .tpl .nm{padding:8px 10px;font-weight:600;font-size:13px}#home .tpl .ds{padding:0 10px 8px;font-size:11px;color:var(--t2)}
+
+#stagebar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.7);color:#fff;padding:6px 12px;font-size:13px;z-index:51}
+#stagebar button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:4px 9px;cursor:pointer}
+#stagebar button.on{background:#e03131;border-color:#e03131}
+#teleprompt{position:fixed;right:14px;top:14px;width:340px;max-height:80vh;overflow:auto;background:#111;color:#eee;border:1px solid #e03131;border-radius:12px;padding:14px;z-index:52;display:none}
+#teleprompt.on{display:block}
+#teleprompt .seg{padding:8px;border-radius:6px;cursor:pointer;color:#bbb}
+#teleprompt .seg.cur{background:#e03131;color:#fff}
+#teleprompt .next{margin-top:10px;border-top:1px solid #444;padding-top:8px;color:#9f9}
+#spot{position:fixed;inset:0;z-index:49;pointer-events:none;display:none}
+#spot.on{display:block}
+#laser{position:fixed;width:14px;height:14px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 12px #ff2d2d;z-index:53;display:none;pointer-events:none}
+#overview{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:54;display:none;overflow:auto;padding:24px}
+#overview.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#overview .ov{border:2px solid #e03131;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:16/9}
+.confetti{position:fixed;width:8px;height:14px;z-index:55;pointer-events:none}

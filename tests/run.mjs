@@ -5,6 +5,7 @@ t('app.js 語法',()=>{const tmp=path.join(os.tmpdir(),'s.mjs');fs.writeFileSync
 t('放映/PDF/PPTX/儲存',()=>{const s=read('src/app.js');return{ok:['present','pdf','pptx','save','open'].every(x=>s.includes(x)),got:'ok'};});
 t('主題/圖片/形狀',()=>{const s=read('src/app.js');return{ok:['THEMES','shapes','img'].every(x=>s.includes(x)),got:'ok'};});
 t('原生已註冊',()=>{const s=read('src-tauri/src/lib.rs');return{ok:s.includes('generate_handler![')&&s.includes('write_text'),got:'ok'};});
-const pass=R.filter(x=>x.ok).length;
+t('提詞/聚光燈/雷射筆/彩帶/總覽',()=>{const s=read('src/app.js');return{ok:['teleprompt','spot','laser','confetti','overview'].every(x=>s.includes(x)),got:'ok'};});
+console.log('總計
 R.forEach((x,i)=>console.log((i+1)+'. ['+(x.ok?'PASS':'FAIL')+'] '+x.n+' '+x.got));
 console.log('總計 '+pass+'/'+R.length);process.exit(pass===R.length?0:1);
