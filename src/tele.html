@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>InkSlide 題詞</title>
+<style>
+body{margin:0;background:#150908;color:#f2e7e4;font:16px/1.6 "Noto Sans TC",sans-serif;height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid #3a1512;background:#1d0c0a}
+header b{color:#f5a623;font-size:18px}
+#clock{margin-left:auto;font:700 34px ui-monospace,monospace;color:#f5a623}
+#idx{color:#c9a9a4}
+main{flex:1;overflow:auto;padding:26px 5vw}
+.seg{padding:16px;border-radius:10px;margin:12px 0;color:#b9a6a2;font-size:34px;line-height:1.7}
+.seg.cur{background:#e03131;color:#fff}
+footer{padding:12px 20px;border-top:1px solid #3a1512;color:#9fdc9f;font-size:16px;display:flex;gap:16px;align-items:center}
+#bar{height:4px;background:#3a1512}#bar i{display:block;height:100%;background:linear-gradient(90deg,#e03131,#f5a623);width:0;transition:width .3s}
+#wait{padding:40px;color:#c9a9a4;text-align:center}
+</style></head><body>
+<header><b>▧ InkSlide 題詞</b><span id="idx">— / —</span><span id="clock">00:00</span></header>
+<div id="bar"><i></i></div>
+<main id="segs"><div id="wait">等待簡報視窗同步…（控制在簡報視窗的操作列）</div></main>
+<footer><span id="next">下一張：—</span><span style="margin-left:auto;color:#c9a9a4">主螢幕題詞・副螢幕簡報・「交換」可對調</span></footer>
+<script>
+window.__upd=function(s){
+  document.getElementById('idx').textContent=s.idx+' / '+s.total+'　'+s.title;
+  document.getElementById('next').textContent='下一張：'+s.next;
+  document.getElementById('segs').innerHTML=(s.notes.length?s.notes:['（無備忘稿）']).map(function(x,i){
+    return '<div class="seg'+(i===s.seg?' cur':'')+'">'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';}).join('');
+  var c=document.querySelector('.seg.cur');if(c)c.scrollIntoView({block:'center'});
+  document.querySelector('#bar i').style.width=(s.idx/s.total*100)+'%';
+  if(s.clock)document.getElementById('clock').textContent=s.clock;
+};
+window.__tick=function(t){document.getElementById('clock').textContent=t;};
+</script></body></html>

@@ -240,3 +240,43 @@ body.dark *::-webkit-scrollbar-thumb{background:#4a332f;border-color:#211616}
 #endcard button{border:1px solid #5a2420;background:#2a1110;color:#fff;border-radius:9px;padding:10px 22px;font-size:14px;cursor:pointer;margin:0 6px}
 #endcard button.hot{background:#e03131;border-color:#e03131}
 #nextname{color:#c9a9a4;font-size:12px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#preview,#stage,#thumbs .mini,#overview .ov,#home .tpl .pv{container-type:normal;position:relative;overflow:hidden}
+.fitbox{position:absolute;width:1280px;height:720px;transform-origin:0 0}
+.canvas{position:absolute;inset:0;width:1280px;height:720px;overflow:hidden;padding:64px 80px;display:flex;flex-direction:column;text-shadow:0 1px 6px rgba(0,0,0,.15)}
+.canvas h1{font-weight:800;letter-spacing:.02em;line-height:1.2;margin:0}
+.canvas .tbar{width:100px;height:7px;border-radius:8px;margin:18px 0 28px;flex:none}
+.canvas .content{flex:1;min-height:0;overflow:hidden}
+.canvas ul{margin:0;padding-left:36px}
+.canvas li{margin:15px 0;line-height:1.55;font-size:calc(28px*var(--bs,1))}
+.canvas li::marker{color:var(--acc)}
+.canvas .cnum{position:absolute;right:34px;bottom:26px;font-size:16px;opacity:.55}
+.canvas .cfoot{position:absolute;left:34px;bottom:26px;font-size:16px;opacity:.55}
+.canvas .shape{font-size:19px}
+.canvas .lay-title{margin:auto;text-align:center}
+.canvas .lay-title .sub{font-size:26px;opacity:.85;margin-top:30px;line-height:1.6}
+.canvas .lay-title .tbar{margin:26px auto}
+.canvas .lay-sec{margin:auto 0}
+.canvas .lay-sec .secno{font-size:115px;font-weight:900;opacity:.22;line-height:1}
+.canvas .cols2{display:grid;grid-template-columns:1fr 1fr;gap:45px;flex:1;min-height:0;overflow:hidden}
+.tr-fade{animation:trFade .45s ease}
+.tr-slide{animation:trSlide .5s cubic-bezier(.2,.8,.2,1)}
+.tr-push{animation:trPush .5s cubic-bezier(.2,.8,.2,1)}
+.tr-zoom{animation:trZoom .55s cubic-bezier(.2,.8,.2,1)}
+.tr-flip{animation:trFlip .6s cubic-bezier(.2,.8,.3,1)}
+@keyframes trFade{from{opacity:0}to{opacity:1}}
+@keyframes trSlide{from{transform:translateX(110px);opacity:0}to{transform:none;opacity:1}}
+@keyframes trPush{from{transform:translateY(110px);opacity:0}to{transform:none;opacity:1}}
+@keyframes trZoom{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes trFlip{from{transform:perspective(1400px) rotateY(18deg);opacity:0}to{transform:none;opacity:1}}
+body:not(.presenting) #stagebar,body:not(.presenting) #progbar,body:not(.presenting) #spot-ctl{display:none!important}
+#outline{position:fixed;inset:0;z-index:75;background:var(--bg);display:none;flex-direction:column}
+#outline.on{display:flex}
+#outline .oh{display:flex;gap:10px;align-items:center;padding:12px 18px;background:var(--sf);border-bottom:1px solid var(--ln)}
+#outline .oh b{font-size:16px}
+#outline .oh button{border:1px solid var(--ln);background:var(--sf);border-radius:7px;padding:5px 12px;cursor:pointer;color:var(--t)}
+#outline .ob{flex:1;overflow:auto;padding:18px 26px}
+#outline .oi{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--ln);border-radius:10px;background:var(--sf);padding:12px 16px;margin-bottom:10px;cursor:pointer}
+#outline .oi:hover{border-color:var(--p)}
+#outline .oi .n{font-weight:800;color:var(--p2);min-width:30px}
+#outline .oi input{flex:1;border:none;background:none;font-size:15px;font-weight:700;color:var(--t);outline:none}
+#outline .oi .bd{flex:2;color:var(--t2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
