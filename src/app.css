@@ -29,3 +29,8 @@
 #statusbar{display:flex;gap:14px;background:#0b3d24;color:#cfe9d8;font-size:12px;padding:5px 12px}
 #statusbar .sp{flex:1}
 #preview{position:relative}
+.home{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.fam{display:flex;gap:10px;flex-wrap:wrap}
+.fam .card{border:1px solid var(--ln);border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--sf)}
+.fam .card:hover{border-color:var(--p);box-shadow:0 3px 10px rgba(245,166,35,.25)}
+.fam .card b{display:block}.fam .card span{font-size:11px;color:var(--t2)}

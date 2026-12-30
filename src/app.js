@@ -89,3 +89,24 @@ function open(){if(!iv)return;const p=prompt('開啟 .inks');if(!p)return;
   const _r=render;render=function(){_r();const c=$('#scount');if(c)c.textContent='投影片 '+(cur+1)+'/'+slides.length;};
 })();
 render();
+(function(){
+  const FAM=[['InkWord','文書','https://github.com/ericlolo87/inkword'],['InkCalc','試算表','https://github.com/ericlolo87/inkcalc'],['InkSlide','簡報','https://github.com/ericlolo87/inkslide'],['InkCut','剪輯','https://github.com/ericlolo87/inkcut'],['Inkns2mouse','指標','https://github.com/ericlolo87/Ink']];
+  const cards=FAM.map(([n,d,u])=>'<div class="card" data-fam="'+u+'"><b>'+n+'</b><span>'+d+'</span></div>').join('');
+  const tb=$('#tb');
+  const homePanel=[...tb.querySelectorAll('.ribpanel')].find(p=>p.dataset.p==='首頁');
+  const dash=document.createElement('div');dash.className='home';
+  dash.innerHTML='<b>歡迎使用 InkSlide</b><div style="color:var(--t2);font-size:12px">離線中文簡報・不連線不訂閱</div>'+
+   '<div style="display:flex;gap:6px;flex-wrap:wrap"><button data-a="add">＋投影片</button><button data-a="present">放映</button><button data-a="open">開啟舊檔</button><button data-a="pptx">匯出PPTX</button></div>'+
+   '<b style="margin-top:6px">Ink 家族</b><div class="fam">'+cards+'</div>';
+  homePanel.insertBefore(dash,homePanel.firstChild);
+  const famPanel=document.createElement('div');famPanel.className='ribpanel';famPanel.dataset.p='家族';
+  famPanel.innerHTML='<div class="home"><b>Ink 家族・推銷我的作品</b><div class="fam">'+cards+'</div></div>';
+  tb.appendChild(famPanel);
+  const strip=$('#tabstrip');
+  const famTab=document.createElement('button');famTab.className='tab';famTab.dataset.t='家族';famTab.textContent='家族';
+  strip.insertBefore(famTab,strip.querySelector('.tsp')||null);
+  strip.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+    strip.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+    tb.querySelectorAll('.ribpanel').forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.t));});
+  tb.addEventListener('click',e=>{const c=e.target.closest('[data-fam]');if(c&&iv)iv('open_url',{url:c.dataset.fam});});
+})();
