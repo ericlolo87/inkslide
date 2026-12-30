@@ -110,3 +110,35 @@ render();
     tb.querySelectorAll('.ribpanel').forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.t));});
   tb.addEventListener('click',e=>{const c=e.target.closest('[data-fam]');if(c&&iv)iv('open_url',{url:c.dataset.fam});});
 })();
+const STPL=[
+ ['空白簡報','乾淨一页',()=>{slides=[{title:'',body:'',theme:1,img:null,shapes:[]}];cur=0;}],
+ ['地理：台灣地形','山地/平原/盆地',()=>{slides=[{title:'地理：台灣地形',body:'山地\n平原\n盆地\n台地',theme:0,img:null,shapes:[]}];cur=0;}],
+ ['自我介紹','姓名/興趣/目標',()=>{slides=[{title:'自我介紹',body:'姓名：\n興趣：\n目標：',theme:4,img:null,shapes:[]},{title:'我的專長',body:'專長一\n專長二',theme:4,img:null,shapes:[]}];cur=0;}],
+ ['會議簡報','議程/決議/待辦',()=>{slides=[{title:'會議簡報',body:'議程：\n決議：\n待辦：',theme:3,img:null,shapes:[]}];cur=0;}],
+ ['週報','完成/下周',()=>{slides=[{title:'週報',body:'本週完成：\n下周計畫：',theme:2,img:null,shapes:[]}];cur=0;}]
+];
+(function(){
+  const h=document.createElement('div');h.id='home';
+  const hr=new Date().getHours();const greet=hr<12?'早安':hr<18?'午安':'晚安';
+  h.innerHTML='<div class="side"><div class="logo"><span class="b">▧</span><div><b>InkSlide</b><div style="font-size:11px">阿羅簡報</div></div></div>'+
+   '<div class="nav on">首頁</div><div class="nav" data-h="fam">家族</div><div class="nav" data-h="help">說明</div><span class="sp"></span><div class="bk">已自動備份</div></div>'+
+   '<div class="main"><div style="display:flex;align-items:center"><div><div class="greet">'+greet+'，開始做簡報吧</div><div class="meta">'+new Date().toLocaleString('zh-TW')+' · linux-x86_64</div></div><span style="flex:1"></span><button id="enter" style="border:none;border-radius:8px;padding:9px 16px;color:#fff;background:var(--p)">進入編輯器</button></div>'+
+   '<div class="qa"><button data-a="add">＋投影片</button><button data-a="present">放映</button><button data-a="open">開啟舊檔</button><button data-a="pptx">匯出PPTX</button></div>'+
+   '<h3>範本 · 點了就開新簡報</h3><div class="tpl" id="tpl"></div><div id="hsub"></div></div>';
+  document.body.appendChild(h);
+  $('#tpl').innerHTML=STPL.map((t,i)=>'<div class="t" data-t="'+i+'"><div class="pv">'+t[0]+'</div><div class="nm">'+t[0]+'</div><div class="ds">'+t[1]+'</div></div>').join('');
+  const hide=()=>h.style.display='none';
+  $('#enter').onclick=hide;
+  $('#tpl').addEventListener('click',e=>{const t=e.target.closest('.t');if(!t)return;STPL[+t.dataset.t][2]();render();hide();});
+  h.addEventListener('click',e=>{
+    const a=e.target.closest('[data-a]');if(a){const t=$('#tb').querySelector('[data-a="'+a.dataset.a+'"]');if(t)t.click();return;}
+    const n=e.target.closest('.nav');if(n){h.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===n));
+      const sub=$('#hsub');
+      if(n.dataset.h==='fam')sub.innerHTML='<h3>Ink 家族</h3><div class="fam">'+[['InkWord','inkword'],['InkCalc','inkcalc'],['InkSlide','inkslide']].map(([a,r])=>'<div class="card" data-fam="https://github.com/ericlolo87/'+r+'"><b>'+a+'</b></div>').join('')+'</div>';
+      else if(n.dataset.h==='help')sub.innerHTML='<h3>說明</h3><div style="color:var(--t2)">放映用方向鍵翻頁、Esc 離開；匯出PPTX可給PowerPoint/Google。</div>';
+      else sub.innerHTML='';}
+    const c=e.target.closest('[data-fam]');if(c&&iv)iv('open_url',{url:c.dataset.fam});
+  });
+  window.showHome=()=>h.style.display='flex';
+  const bar=$('#brand');if(bar){const b=document.createElement('button');b.textContent='首頁';b.style.cssText='margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:7px;padding:4px 10px';b.onclick=window.showHome;bar.appendChild(b);}
+})();
