@@ -229,3 +229,37 @@ sb.innerHTML='<span id="scount"></span><span class="sp"></span><span>原生 · l
 document.body.appendChild(sb);
 render();
 showHome();
+const SL_PV=[
+ {title:'',body:'',theme:1},
+ {title:'地理：台灣地形',body:'山地\n平原\n盆地\n台地',theme:0},
+ {title:'自我介紹',body:'姓名：\n興趣：\n目標：',theme:4},
+ {title:'會議簡報',body:'議程：\n決議：\n待辦：',theme:3},
+ {title:'週報',body:'本週完成：\n下周計畫：',theme:2}];
+const FAM_S=[['InkWord','文書','inkword','#3d5ef0','W'],['InkCalc','試算表','inkcalc','#12a150','▦'],['InkSlide','簡報','inkslide','#e03131','▧'],['InkCut','剪輯','inkcut','#8b5cf6','✂']];
+showHome=function(){
+  const hr=new Date().getHours();const greet=hr<5?'夜深了':hr<12?'早安':hr<18?'午安':'晚安';
+  home.innerHTML='<div class="side"><div class="logo"><span class="b">▧</span><div><b>InkSlide</b><div class="sub">阿羅簡報</div></div></div>'+
+   '<div class="nav on" data-h="home">⌂ 首頁</div><div class="nav" data-h="tpl">▤ 範本</div><div class="nav" data-h="fam">◈ 家族</div><div class="nav" data-h="help">? 說明</div><span class="sp"></span><div class="bk">✓ 已自動備份</div></div>'+
+   '<div class="main"><div class="hero"><div class="greet">'+greet+'，開始做簡報吧</div>'+
+   '<div class="meta">'+new Date().toLocaleString('zh-TW')+' · linux-x86_64 · 題詞・聚光燈・畫筆・PPTX</div>'+
+   '<div class="acts"><button class="enter" id="enter">進入編輯器 →</button><button class="blank" data-tpl="0">＋ 空白簡報</button></div></div>'+
+   '<div class="body"><div class="chips"><span class="chip" data-a="add">＋ 投影片</span><span class="chip" data-a="present">▶ 放映</span><span class="chip" data-a="open">📂 開啟舊檔</span><span class="chip" data-a="pptx">⬇ 匯出PPTX</span></div>'+
+   '<div class="feat"><div class="f"><b>題詞視窗</b><span>滾動/鏡像/焦點線</span></div><div class="f"><b>聚光燈</b><span>半徑/暗度可調</span></div><div class="f"><b>畫筆・雷射</b><span>放映標註</span></div><div class="f"><b>PPTX/PDF</b><span>PowerPoint 可開</span></div></div>'+
+   '<div class="sec">範本 · 點了就開新簡報</div><div class="tpl" id="tpl">'+
+   STPL.map((t,i)=>'<div class="t" data-t="'+i+'"><div class="pv">'+slideHTML(SL_PV[i])+'</div><div class="nm">'+t[0]+'</div><div class="ds">'+t[1]+'</div></div>').join('')+'</div>'+
+   '<div class="sec">Ink 家族</div><div class="fam">'+FAM_S.map(([n,d,r,c,ic])=>'<div class="card" data-fam="https://github.com/ericlolo87/'+r+'"><span class="fi" style="background:'+c+'">'+ic+'</span><div><b>'+n+'</b><span>'+d+'</span></div></div>').join('')+'</div>'+
+   '<div id="hsub"></div></div></div>';
+  home.style.display='flex';
+  $('#enter').addEventListener('click',()=>home.style.display='none');
+  home.querySelector('.tpl').addEventListener('click',e=>{const t=e.target.closest('.t');if(!t)return;STPL[+t.dataset.t][2]();render();home.style.display='none';});
+  home.querySelector('.hero').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');if(b){STPL[0][2]();render();home.style.display='none';}});
+  home.querySelector('.side').addEventListener('click',e=>{const n=e.target.closest('.nav');if(!n)return;
+    home.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===n));
+    if(n.dataset.h==='tpl')$('#tpl').scrollIntoView({behavior:'smooth'});
+    if(n.dataset.h==='fam')home.querySelector('.fam').scrollIntoView({behavior:'smooth'});
+    if(n.dataset.h==='help')$('#hsub').innerHTML='<div class="sec">說明</div><div style="color:var(--t2)">放映：方向鍵翻頁・Esc 離開・題詞視窗可滾動/鏡像/焦點線・聚光燈/雷射筆/畫筆/彩帶/總覽・按住 Ctrl 暫停。</div>';
+    if(n.dataset.h==='home')$('#hsub').innerHTML='';});
+  home.addEventListener('click',e=>{const c=e.target.closest('[data-fam]');if(c&&iv){iv('open_url',{url:c.dataset.fam});return;}
+    const a=e.target.closest('[data-a]');if(a){const t=tb.querySelector('[data-a="'+a.dataset.a+'"]');if(t)t.click();home.style.display='none';}});
+};
+showHome();
