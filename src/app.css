@@ -201,3 +201,5 @@ body.dark *::-webkit-scrollbar-thumb{background:#4a332f;border-color:#211616}
 #boot .checks{text-align:left;font:12px ui-monospace,monospace;color:#c98f8a;display:flex;flex-direction:column;gap:5px}
 #boot .checks .ok{color:#7CFC7C}
 #boot .checks .run{color:#f5a623}
+.slpg{position:absolute;bottom:2%;right:3%;font-size:12px;opacity:.6}
+.slfoot{position:absolute;bottom:2%;left:3%;font-size:12px;opacity:.6}
