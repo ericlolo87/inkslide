@@ -280,3 +280,4 @@ body:not(.presenting) #stagebar,body:not(.presenting) #progbar,body:not(.present
 #outline .oi .n{font-weight:800;color:var(--p2);min-width:30px}
 #outline .oi input{flex:1;border:none;background:none;font-size:15px;font-weight:700;color:var(--t);outline:none}
 #outline .oi .bd{flex:2;color:var(--t2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:6px 14px;border-radius:8px;z-index:99}

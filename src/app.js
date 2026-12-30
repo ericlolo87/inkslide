@@ -718,7 +718,7 @@ outline.addEventListener('click',e=>{
   if(b){
     if(b.dataset.o==='close')outline.classList.remove('on');
     if(b.dataset.o==='md'){
-      const md=slides.map((s,i)=>'# '+(i+1)+'. '+(s.title||'')+'\n\n'+String(s.body||'').split('\n').filter(Boolean).map(l=>'- '+l).join('\n')+(s.notes?'\n\n> 備忘稿：'+s.notes.replace(/\n/g,' ')':'')).join('\n\n---\n\n');
+      const md=slides.map((s,i)=>'# '+(i+1)+'. '+(s.title||'')+'\n\n'+String(s.body||'').split('\n').filter(Boolean).map(l=>'- '+l).join('\n')+(s.notes?'\n\n> 備忘稿：'+s.notes.replace(/\n/g,' '):'')).join('\n\n---\n\n');
       if(iv){const p=prompt('儲存大綱',docName+'.md');if(p)iv('write_text',{path:p,data:md});}
       else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md]));a.download=docName+'.md';a.click();}
     }
@@ -759,3 +759,5 @@ document.addEventListener('keydown',e=>{
   if(e.key==='End'){e.preventDefault();const v=visible();pi=v[v.length-1]??0;show();}
 });
 render();
+
+function Wtoast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000);}
