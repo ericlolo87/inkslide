@@ -71,6 +71,59 @@ $('#thumbs').addEventListener('click',e=>{const t=e.target.closest('.th');if(t){
   }
   present=stage;
 })();
+
+(function(){
+  let pi=0,t0=0,timer=null,seg=0,laser=false,spot=false;
+  const segs=s=>String(s.notes||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  function stage(){
+    const st=$('#stage');st.classList.add('on');
+    let bar=document.getElementById('stagebar');
+    if(!bar){bar=document.createElement('div');bar.id='stagebar';document.body.appendChild(bar);}
+    bar.innerHTML='<button data-s="prev">← 上一張</button><button data-s="next">下一張 →</button>'+
+      '<button data-s="tele">題詞</button><button data-s="spot">聚光燈</button><button data-s="laser">雷射筆</button>'+
+      '<button data-s="conf">彩帶</button><button data-s="over">總覽</button><span class="sp" style="flex:1"></span>'+
+      '<span id="clock">00:00</span><button data-s="end">結束 (Esc)</button>';
+    const tp=document.createElement('div');tp.id='teleprompt';document.body.appendChild(tp);
+    const sp=document.createElement('div');sp.id='spot';document.body.appendChild(sp);
+    const lz=document.createElement('div');lz.id='laser';document.body.appendChild(lz);
+    const ov=document.createElement('div');ov.id='overview';document.body.appendChild(ov);
+    show();startClock();
+    function show(){
+      const s=slides[pi];st.innerHTML=slideHTML(s,1)+'<div class="pg">'+(pi+1)+'/'+slides.length+'</div>';
+      seg=0;renderTele();
+    }
+    function renderTele(){
+      const arr=segs(slides[pi]);
+      tp.innerHTML='<b>提詞／下一張</b><div>'+ (arr.map((x,i)=>'<div class="seg'+(i===seg?' cur':'')+'" data-seg="'+i+'">'+x+'</div>').join('')||'<div class="seg">（無備忘稿）</div>') +'</div>'+
+        '<div class="next">下一張：'+ (slides[pi+1]?esc(slides[pi+1].title):'（結束）') +'</div>';
+    }
+    function startClock(){t0=Date.now();clearInterval(timer);timer=setInterval(()=>{const e=Math.floor((Date.now()-t0)/1000);$('#clock').textContent=String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');},1000);}
+    function confetti(){for(let i=0;i<60;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.top='-20px';d.style.background=['#e03131','#f5a623','#12a150','#3d5ef0','#d63384'][i%5];document.body.appendChild(d);
+      d.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(110vh) rotate('+(Math.random()*720-360)+'deg)'}],{duration:2000+Math.random()*2000}).onfinish=()=>d.remove();}}
+    bar.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;
+      if(a==='prev'){pi=Math.max(0,pi-1);show();}
+      if(a==='next'){pi=Math.min(slides.length-1,pi+1);show();}
+      if(a==='tele')tp.classList.toggle('on');
+      if(a==='spot'){spot=!spot;sp.classList.toggle('on',spot);b.classList.toggle('on',spot);}
+      if(a==='laser'){laser=!laser;lz.style.display=laser?'block':'none';b.classList.toggle('on',laser);}
+      if(a==='conf')confetti();
+      if(a==='over'){ov.classList.add('on');ov.innerHTML=slides.map((s,i)=>'<div class="ov" data-o="'+i+'">'+slideHTML(s)+'</div>').join('');}
+      if(a==='end')close();});
+    tp.addEventListener('click',e=>{const x=e.target.closest('[data-seg]');if(x){seg=+x.dataset.seg;renderTele();}});
+    ov.addEventListener('click',e=>{const x=e.target.closest('[data-o]');if(x){pi=+x.dataset.o;ov.classList.remove('on');show();}});
+    document.addEventListener('mousemove',e=>{if(laser){lz.style.left=(e.clientX-7)+'px';lz.style.top=(e.clientY-7)+'px';}
+      if(spot){sp.style.background='radial-gradient(circle 150px at '+e.clientX+'px '+e.clientY+'px, transparent 0, rgba(0,0,0,.88) 150px)';}});
+    function close(){st.classList.remove('on');bar.style.display='none';tp.classList.remove('on');sp.classList.remove('on');lz.style.display='none';ov.classList.remove('on');spot=false;laser=false;clearInterval(timer);}
+    const h=e=>{if(e.key==='Escape')close();
+      if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){pi=Math.min(slides.length-1,pi+1);show();}
+      if(e.key==='ArrowLeft'){pi=Math.max(0,pi-1);show();}
+      if(e.key==='ArrowDown'){seg=Math.min(segs(slides[pi]).length-1,seg+1);renderTele();}
+      if(e.key==='ArrowUp'){seg=Math.max(0,seg-1);renderTele();}};
+    document.removeEventListener('keydown',window.__stageh);window.__stageh=h;document.addEventListener('keydown',h);
+    bar.style.display='flex';
+  }
+  present=stage;
+})();
 render();}});
 $('#title').addEventListener('input',e=>{slides[cur].title=e.target.value;render();});
 $('#body').addEventListener('input',e=>{slides[cur].body=e.target.value;render();});
@@ -80,7 +133,7 @@ $('#font').innerHTML='<option value="">字型</option>'+[['Noto Sans TC','Noto S
 $('#font').onchange=e=>{const f=e.target.value;$('#preview').style.fontFamily=f;$('#title').style.fontFamily=f;$('#body').style.fontFamily=f;};
 $('#tb').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-  if(a==='add'){slides.splice(cur+1,0,{title:'新投影片',body:'',theme:slides[cur].theme,img:null,shapes:[],notes:''});cur++;}
+  if(a==='add'){slides.splice(cur+1,0,{title:'新投影片',body:'',theme:slides[cur].theme,img:null,shapes:[],notes:'',notes:''});cur++;}
   if(a==='del'&&slides.length>1){slides.splice(cur,1);cur=Math.max(0,cur-1);}
   if(a==='up'&&cur>0){[slides[cur-1],slides[cur]]=[slides[cur],slides[cur-1]];cur--;}
   if(a==='down'&&cur<slides.length-1){[slides[cur+1],slides[cur]]=[slides[cur],slides[cur+1]];cur++;}
